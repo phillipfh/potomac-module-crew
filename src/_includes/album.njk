@@ -1,0 +1,20 @@
+---
+layout: base.njk
+---
+<div class="wrap page">
+  <header class="page__head">
+    <p class="crumb"><a href="/photos/">Photos and videos</a></p>
+    <h1>{{ title }}</h1>
+    {%- if summary %}<p class="lede">{{ summary }}</p>{% endif %}
+    {%- if photographer %}<p class="fineprint">Photos by {{ photographer }}.</p>{% endif %}
+  </header>
+  <ul class="grid" data-lightbox>
+    {%- for p in photos %}
+    <li><button type="button" class="photo">
+      <img src="{{ p.image }}" alt="{{ p.alt or p.caption or title }}" sizes="(min-width: 60em) 33vw, (min-width: 36em) 50vw, 100vw">
+      {%- if p.caption %}<span class="photo__cap">{{ p.caption }}</span>{% endif %}
+    </button></li>
+    {%- endfor %}
+  </ul>
+  {{ content | safe }}
+</div>

@@ -1,0 +1,25 @@
+---
+layout: base.njk
+permalink: /tips/
+title: Tips
+description: Maintenance and operating tips from Potomac Module Crew members.
+---
+<div class="wrap page">
+  <header class="page__head">
+    <h1>Tips from the crew</h1>
+    <p class="lede">Things we've learned the hard way about keeping modules and trains running through a show weekend.</p>
+  </header>
+  <ul class="tiplist">
+    {%- for tip in collections.tips %}
+    <li><a href="{{ tip.url }}">
+      <h2>{{ tip.data.title }}</h2>
+      <p>{{ tip.data.summary }}</p>
+    </a></li>
+    {%- endfor %}
+  </ul>
+  <aside class="callout">
+    <h2>Need help with your railroad?</h2>
+    <p>Whether it's building modules, repairing rolling stock or making scenery, someone in the crew has probably done it. Ask and we'll point you to the right person.</p>
+    <p><a class="btn" href="mailto:{{ site.email }}?subject=Model%20railroad%20question">Ask a question</a></p>
+  </aside>
+</div>

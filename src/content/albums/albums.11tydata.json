@@ -1,0 +1,1 @@
+{ "layout": "album.njk", "permalink": "/photos/{{ page.fileSlug }}/" }

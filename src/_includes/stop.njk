@@ -1,0 +1,36 @@
+{# One show, drawn as a stop on the line. Used on the home page and the shows pages. #}
+{% macro stop(show, opts) %}
+{%- set s = show.data %}
+{%- set end = s.end or s.start %}
+<li class="stop{% if s.status == 'tentative' %} stop--tentative{% endif %}{% if s.status == 'cancelled' %} stop--cancelled{% endif %}" data-start="{{ s.start | ymd }}" data-end="{{ end | ymd }}">
+  <div class="stop__date">
+    <span class="stop__month">{{ s.start | monthShort }}</span>
+    <span class="stop__days">{{ s.start | dayRange(end) }}</span>
+    <span class="stop__week">{{ s.start | weekdays(end) }}{% if opts.year %}, {{ s.start | year }}{% endif %}</span>
+  </div>
+  <div class="stop__body">
+    <h3 class="stop__title">{{ s.title }}</h3>
+    <p class="stop__flags">
+      <span class="flag flag--now" hidden>On now</span>
+      {%- if s.status == 'tentative' %}<span class="flag flag--tentative">Tentative</span>{% endif %}
+      {%- if s.status == 'cancelled' %}<span class="flag flag--cancelled">Cancelled</span>{% endif %}
+      {%- if s.public == false %}<span class="flag">Private event</span>{% endif %}
+    </p>
+    {%- if s.venue %}<p class="stop__where">{{ s.venue }}{% if s.city %}, {{ s.city }}{% endif %}</p>{% endif %}
+    <dl class="facts">
+      {%- if s.hours %}<div><dt>Hours</dt><dd>{{ s.hours }}</dd></div>{% endif %}
+      {%- if s.admission %}<div><dt>Admission</dt><dd>{{ s.admission }}</dd></div>{% endif %}
+      {%- if s.address and not opts.brief %}<div><dt>Address</dt><dd>{{ s.address }}</dd></div>{% endif %}
+      {%- if s.phone and not opts.brief %}<div><dt>Venue phone</dt><dd><a href="{{ s.phone | tel }}">{{ s.phone }}</a></dd></div>{% endif %}
+    </dl>
+    {%- if not opts.brief and show.templateContent %}<div class="stop__note">{{ show.templateContent | safe }}</div>{% endif %}
+    {%- if s.public != false and s.status != 'cancelled' %}
+    <p class="stop__actions">
+      {%- if s.address %}<a class="btn btn--small" href="{{ s.address | mapsUrl(s.venue) }}" rel="noopener">Get directions</a>{% endif %}
+      {%- if opts.ics %}<a class="btn btn--small btn--quiet" href="/shows/{{ show | stem }}.ics">Add to calendar</a>{% endif %}
+      {%- if s.website %}<a class="btn btn--small btn--quiet" href="{{ s.website }}" rel="noopener">{{ s.website_label or (s.website | host) }}</a>{% endif %}
+    </p>
+    {%- endif %}
+  </div>
+</li>
+{% endmacro %}

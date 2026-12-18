@@ -1,0 +1,82 @@
+---
+layout: base.njk
+permalink: /build-a-module/
+title: Build a module
+description: Potomac Module Crew's HO scale module standards, with sizes, track, electrical rules and drawings.
+---
+<div class="wrap page">
+  <header class="page__head">
+    <h1>Build a module</h1>
+    <p class="lede">A module is a piece of railroad built to shared standards, so it connects to anyone else's. Ours follow the national standards, which means PMC modules can also join other modular groups' layouts to make a bigger railroad than any one club could build.</p>
+    <p><a class="btn" href="/files/pmc-module-standards-2012.pdf">Download the full standards (PDF)</a></p>
+  </header>
+
+  <div class="prose">
+    <p>Thinking about building one? Talk to us first. <a href="/join/">Get in touch</a> or stop by a show, and someone who has built a few will walk you through it.</p>
+
+    <h2 id="sizes">Module sizes</h2>
+    <ul>
+      <li>A standard straight module is 4 ft long by 2 ft deep.</li>
+      <li>Standard corners are 4 ft by 4 ft, or 3 ft by 3 ft.</li>
+      <li>Straight modules can grow in 2 ft steps in length and depth. Deeper than 2 ft or longer than 6 ft gets hard to transport, handle and set up.</li>
+      <li>The top of the rail sits 40 in above the floor. Legs have adjusters for uneven floors.</li>
+    </ul>
+
+    <h2 id="track">Track</h2>
+    <h3>Rail</h3>
+    <ul>
+      <li>Code 100 rail for the main lines (the red line and the yellow line).</li>
+      <li>Code 83 or 70 is fine for sidings and yards at the front of the module. Remember that not everyone has RP25 wheelsets, and older wheels have deeper flanges.</li>
+      <li>Any yard that leads off the main line toward the back of the module should be code 100, with a minimum radius of 24 in so most equipment can pass through.</li>
+    </ul>
+    <h3>Minimum radius</h3>
+    <ul>
+      <li>4 ft corner module: 36 in.</li>
+      <li>3 ft corner module: 24 in.</li>
+      <li>Main line: 36 in.</li>
+    </ul>
+    <h3>Setbacks</h3>
+    <ul>
+      <li>From the front edge of the module, the red line sits at 5 in and the yellow line at 7 in.</li>
+      <li>Two optional tracks can sit at 3 in (the orange line) and 9 in (the blue line, the more common of the two).</li>
+      <li>At the module ends, keep every track straight for 4½ in, unless the modules are always set up together as a pair.</li>
+      <li>Avoid placing a turnout right at the 4½ in mark unless it's a Peco. Their rails are held more securely than an Atlas turnout's.</li>
+      <li>Bridges, tunnels and signal bridges need 3 in of clearance from the top of the rail to the underside of the structure. 2½ in is the minimum.</li>
+    </ul>
+    <h3>Turnouts</h3>
+    <ul>
+      <li>No. 6 or larger for main line crossovers, and for turnouts to sidings, branch lines and yards.</li>
+      <li>No. 4 or larger is fine within sidings, branch lines and yards. Some rolling stock, such as 60 to 90 ft cars, won't run well through a No. 4.</li>
+      <li>Three-way turnouts aren't recommended on the main line.</li>
+      <li>No. 4 or smaller works for a yard ladder.</li>
+    </ul>
+
+    <h2 id="electrical">Electrical</h2>
+    <ul>
+      <li>Use 16 to 12 gauge wire for the main bus and 26 to 22 gauge for track feeders.</li>
+      <li>Put terminal blocks at each end of the module.</li>
+      <li>Feed track power from one end only. It makes power problems faster to find.</li>
+      <li>Modules connect with Anderson Powerpoles. See the wiring drawings below (sheets S03, S06, S08 and S09).</li>
+      <li>PMC layouts run on Digitrax.</li>
+    </ul>
+  </div>
+
+  <section id="drawings">
+    <h2>Drawings</h2>
+    <p>Select a drawing to enlarge it. All eight are also in the PDF.</p>
+    <ul class="sheets" data-lightbox>
+      {%- for sh in collections.standards %}
+      <li><button type="button" class="photo sheet">
+        <img eleventy:ignore src="{{ sh.data.image }}" alt="{{ sh.data.alt }}" width="600" height="799" loading="lazy">
+        <span class="photo__cap">{{ sh.data.sheet }}. {{ sh.data.title }}</span>
+      </button></li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <aside class="callout">
+    <h2>Where to buy materials</h2>
+    <p>Lumber and hardware suppliers, electronics sources for Powerpoles and wire, and other clubs' modular standards are listed on the resources page.</p>
+    <p><a class="btn" href="/resources/#suppliers">See suppliers</a></p>
+  </aside>
+</div>

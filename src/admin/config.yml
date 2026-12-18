@@ -1,0 +1,184 @@
+# The site editor at /admin. Each "collection" below is one kind of thing members can add or edit.
+backend:
+  name: github
+  repo: phillipfh/potomac-module-crew
+  branch: main
+
+site_url: https://potomac-module-crew.org
+logo_url: ../media/site/favicon.png
+media_folder: src/media/uploads
+public_folder: /media/uploads
+
+collections:
+  - name: shows
+    label: PMC shows
+    label_singular: show
+    description: Shows the crew is setting up at. Past shows move to "Earlier shows" on their own, so there is nothing to delete.
+    folder: src/content/shows
+    create: true
+    slug: "{{fields.start}}-{{slug}}"
+    summary: "{{start}}  {{title}}"
+    sortable_fields: [start, title]
+    fields:
+      - { name: title, label: Show name, widget: string, hint: "For example: Rockville Lions Club Train Show" }
+      - { name: start, label: First day, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: end, label: Last day, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, hint: "For a one-day show, pick the same day again." }
+      - { name: status, label: Status, widget: select, default: confirmed, options: [{ label: Confirmed, value: confirmed }, { label: Tentative, value: tentative }, { label: Cancelled, value: cancelled }] }
+      - { name: public, label: Open to the public, widget: boolean, default: true }
+      - { name: venue, label: Venue, widget: string, required: false, hint: "For example: Fairfax Station Railroad Museum" }
+      - { name: city, label: Town and state, widget: string, required: false, hint: "For example: Fairfax Station, VA" }
+      - { name: address, label: Street address, widget: string, required: false, hint: "Used for the Get directions button." }
+      - { name: hours, label: Public hours, widget: string, required: false, hint: "For example: Saturday 10 am–4 pm, Sunday noon–4 pm" }
+      - { name: admission, label: Admission, widget: string, required: false, hint: "For example: $5 adults, $3 under 13" }
+      - { name: phone, label: Venue phone, widget: string, required: false }
+      - { name: website, label: Show website, widget: string, required: false, hint: "The full address, starting with https://" }
+      - { name: website_label, label: Name of that website, widget: string, required: false }
+      - { name: body, label: Anything else visitors should know, widget: markdown, required: false }
+
+  - name: regional
+    label: Other shows in the region
+    label_singular: regional show
+    description: Vendor shows and events that are not PMC's own.
+    folder: src/content/regional
+    create: true
+    slug: "{{fields.start}}-{{slug}}"
+    summary: "{{start}}  {{title}}"
+    sortable_fields: [start, title]
+    fields:
+      - { name: title, label: Show name, widget: string }
+      - { name: start, label: First day, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: end, label: Last day, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: venue, label: Venue, widget: string, required: false }
+      - { name: address, label: Street address, widget: string, required: false }
+      - { name: hours, label: Hours, widget: string, required: false }
+      - { name: admission, label: Admission, widget: string, required: false }
+      - { name: website, label: Website, widget: string, required: false }
+      - { name: body, label: Description, widget: markdown, required: false }
+
+  - name: albums
+    label: Photo albums
+    label_singular: photo album
+    description: One album per show works well. The first photo becomes the cover. Large phone photos are fine; the site shrinks them.
+    folder: src/content/albums
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Album name, widget: string, hint: "For example: Rockville, November 2026" }
+      - { name: taken, label: Date of the show, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false, hint: "Newest albums are listed first." }
+      - { name: summary, label: One-line description, widget: string, required: false }
+      - { name: photographer, label: Photos by, widget: string, required: false }
+      - name: photos
+        label: Photos
+        label_singular: photo
+        widget: list
+        summary: "{{caption}}"
+        fields:
+          - { name: image, label: Photo, widget: image }
+          - { name: caption, label: Caption, widget: string, required: false }
+          - { name: alt, label: Description for people who can't see the photo, widget: string, required: false, hint: "For example: A yellow diesel leading a coal train past the depot" }
+
+  - name: tips
+    label: Tips and tricks
+    label_singular: tip
+    folder: src/content/tips
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: date, label: Date written, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { name: summary, label: One-line summary, widget: string }
+      - { name: body, label: The tip, widget: markdown }
+
+  - name: lists
+    label: Videos and resource lists
+    files:
+      - name: videos
+        label: Videos
+        file: src/_data/videos.yaml
+        fields:
+          - name: items
+            label: Videos
+            label_singular: video
+            widget: list
+            summary: "{{title}}"
+            add_to_top: true
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: url, label: YouTube address, widget: string }
+              - { name: by, label: Filmed by, widget: string, required: false }
+              - { name: length, label: Length, widget: string, required: false, hint: "For example: 12 min" }
+      - name: stores
+        label: Hobby stores
+        file: src/_data/stores.yaml
+        fields:
+          - { name: updated, label: List last checked, widget: string, hint: "For example: January 2027" }
+          - name: items
+            label: Stores
+            label_singular: store
+            widget: list
+            summary: "{{name}} ({{group}})"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: group, label: Section, widget: select, options: [Maryland, Virginia, Pennsylvania, Delaware, "Washington, DC", West Virginia, Mail order, Online] }
+              - { name: address, label: Address, widget: string, required: false }
+              - { name: phone, label: Phone, widget: string, required: false }
+              - { name: email, label: Email, widget: string, required: false }
+              - { name: url, label: Website, widget: string, required: false }
+              - { name: note, label: Note, widget: text, required: false }
+      - name: museums
+        label: Museums and train rides
+        file: src/_data/museums.yaml
+        fields:
+          - name: items
+            label: Museums
+            label_singular: museum
+            widget: list
+            summary: "{{name}} ({{state}})"
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: state, label: State, widget: select, options: ["Washington, DC", Maryland, Virginia, Delaware, Pennsylvania, West Virginia] }
+              - { name: note, label: What it is, widget: string, required: false }
+              - { name: address, label: Address, widget: string }
+              - { name: url, label: Website, widget: string }
+      - name: links
+        label: Clubs, magazines and suppliers
+        file: src/_data/links.yaml
+        fields:
+          - name: groups
+            label: Sections
+            label_singular: section
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Section heading, widget: string }
+              - name: items
+                label: Links
+                label_singular: link
+                widget: list
+                summary: "{{name}}"
+                fields:
+                  - { name: name, label: Name, widget: string }
+                  - { name: url, label: Website, widget: string }
+                  - { name: note, label: Note, widget: string, required: false }
+
+  - name: settings
+    label: Club details
+    files:
+      - name: site
+        label: Club details and home page wording
+        file: src/_data/site.yaml
+        fields:
+          - { name: name, label: Club name, widget: string }
+          - { name: short_name, label: Short name, widget: string }
+          - { name: tagline, label: One-line description, widget: string }
+          - { name: founded, label: Year founded, widget: number, value_type: int }
+          - { name: email, label: Contact email, widget: string }
+          - { name: coordinator, label: Module coordinator, widget: string }
+          - { name: webmaster, label: Website maintainer, widget: string }
+          - { name: url, label: Website address, widget: string }
+          - { name: hero_image, label: Large photo on the home page, widget: image }
+          - { name: hero_alt, label: Description of that photo, widget: string }
+          - { name: headline, label: Home page headline, widget: string }
+          - { name: intro, label: Home page introduction, widget: text }
+          - { name: schedule_note, label: Note under the schedule, widget: text }
+          - { name: no_shows_note, label: Message when no shows are listed, widget: text }

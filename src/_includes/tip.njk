@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+<div class="wrap page">
+  <header class="page__head">
+    <p class="crumb"><a href="/tips/">Tips from the crew</a></p>
+    <h1>{{ title }}</h1>
+    {%- if summary %}<p class="lede">{{ summary }}</p>{% endif %}
+  </header>
+  <div class="prose">{{ content | safe }}</div>
+</div>

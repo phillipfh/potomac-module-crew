@@ -1,0 +1,38 @@
+---
+layout: base.njk
+permalink: /shows/regional/
+title: Other shows in the region
+description: Model railroad vendor shows and events around Northern Virginia, Maryland and nearby.
+---
+<div class="wrap page">
+  <header class="page__head">
+    <h1>Other shows in the region</h1>
+    <p class="lede">Vendor shows and model railroad events within a drive of Northern Virginia. We aren't affiliated with these shows and receive nothing for listing them. We list them so fellow hobbyists know what's on.</p>
+    <nav class="tabs" aria-label="Schedules">
+      <a href="/shows/">PMC shows</a>
+      <a href="/shows/regional/" aria-current="page">Other shows in the region</a>
+    </nav>
+  </header>
+  {%- set next = collections.regional | upcoming(build.today) %}
+  <ul class="cards" data-autohide>
+    {%- for ev in next %}
+    {%- set e = ev.data %}
+    <li class="card" data-start="{{ e.start | ymd }}" data-end="{{ (e.end or e.start) | ymd }}">
+      <p class="card__date">{{ e.start | longRange(e.end) }}</p>
+      <h2 class="card__title">{{ e.title }}</h2>
+      <p class="card__where">{{ e.venue }}{% if e.address %}<br>{{ e.address }}{% endif %}</p>
+      <dl class="facts">
+        {%- if e.hours %}<div><dt>Hours</dt><dd>{{ e.hours }}</dd></div>{% endif %}
+        {%- if e.admission %}<div><dt>Admission</dt><dd>{{ e.admission }}</dd></div>{% endif %}
+      </dl>
+      {%- if ev.templateContent %}<div class="card__note">{{ ev.templateContent | safe }}</div>{% endif %}
+      <p class="stop__actions">
+        {%- if e.address %}<a class="btn btn--small" href="{{ e.address | mapsUrl(e.venue) }}" rel="noopener">Get directions</a>{% endif %}
+        {%- if e.website %}<a class="btn btn--small btn--quiet" href="{{ e.website }}" rel="noopener">Show details</a>{% endif %}
+      </p>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="empty" data-empty{% if next.length %} hidden{% endif %}>No regional shows are listed right now.</p>
+  <p class="fineprint">For shows across the country, try <a href="https://trainshowlist.com/" rel="noopener">The Train Show List</a>.</p>
+</div>

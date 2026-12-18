@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://i.ytimg.com data:; style-src 'self'; script-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.tagline }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.tagline }}">
+  <meta property="og:type" content="website">
+  {%- if preview %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
+  <meta name="theme-color" content="#0B3D91">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" href="/media/site/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/besley.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/libre-franklin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/early.js"></script>
+  <script src="/js/site.js" defer></script>
+</head>
+<body class="{{ bodyClass }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead__in">
+      <a class="wordmark" href="/" aria-label="{{ site.name }} home">
+        <span class="wordmark__name">Potomac Module Crew</span>
+        <span class="wordmark__since">HO scale, since {{ site.founded }}</span>
+      </a>
+      <button class="navbtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav" aria-label="Main">
+        <ul>
+          {%- set nav = [["/shows/","Shows"],["/photos/","Photos"],["/build-a-module/","Build a module"],["/tips/","Tips"],["/resources/","Resources"]] %}
+          {%- for n in nav %}
+          <li><a href="{{ n[0] }}"{% if page.url.startsWith(n[0]) %} aria-current="page"{% endif %}>{{ n[1] }}</a></li>
+          {%- endfor %}
+          <li><a class="nav__join" href="/join/"{% if page.url.startsWith("/join/") %} aria-current="page"{% endif %}>Join us</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="foot">
+    <div class="foot__train" aria-hidden="true"><img eleventy:ignore src="/media/site/train-blue.png" alt="" width="1900" height="135" loading="lazy"></div>
+    <div class="wrap foot__in">
+      <div>
+        <p class="foot__name">Potomac Module Crew</p>
+        <p>An HO scale modular railroad club in Southern Maryland, DC and Northern Virginia. Part of the Potomac Division, Mid-Eastern Region, National Model Railroad Association.</p>
+      </div>
+      <ul class="foot__links">
+        <li><a href="/shows/">Shows</a></li>
+        <li><a href="/photos/">Photos and videos</a></li>
+        <li><a href="/build-a-module/">Build a module</a></li>
+        <li><a href="/tips/">Tips</a></li>
+        <li><a href="/resources/">Resources</a></li>
+        <li><a href="/join/">Join or contact us</a></li>
+      </ul>
+      <p class="foot__legal">© 1997–{{ build.year }} Potomac Module Crew. <a href="mailto:{{ site.email }}?subject=Website">Report a problem with this site</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

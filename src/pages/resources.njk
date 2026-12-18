@@ -1,0 +1,87 @@
+---
+layout: base.njk
+permalink: /resources/
+title: Resources
+description: Hobby stores, railroad museums, clubs, magazines and suppliers around DC, Maryland, Virginia and Pennsylvania.
+---
+<div class="wrap page">
+  <header class="page__head">
+    <h1>Resources</h1>
+    <p class="lede">Stores, museums, clubs and suppliers our members have found useful. We aren't sponsored by any of them and receive nothing for listing them.</p>
+    <nav class="tabs tabs--wrap" aria-label="On this page">
+      <a href="#stores">Hobby stores</a>
+      <a href="#museums">Museums and train rides</a>
+      <a href="#clubs">Clubs and magazines</a>
+      <a href="#suppliers">Suppliers</a>
+      <a href="#freight">Freight data</a>
+    </nav>
+    <p class="filter"><label for="filter">Search this page</label><input id="filter" type="search" placeholder="Manassas" autocomplete="off"></p>
+    <p class="empty" id="filter-empty" hidden>Nothing here matches that. Try a town, a state or a name.</p>
+  </header>
+
+  <section id="stores" class="res">
+    <h2>Hobby stores</h2>
+    <p>Please support your local hobby store. This list was last checked in {{ stores.updated }}, so call ahead before a long drive.</p>
+    {%- for g in stores.items | groupBy("group") %}
+    <div class="res__group">
+      <h3>{{ g.name }}</h3>
+      <ul class="reslist">
+        {%- for s in g.items %}
+        <li class="res-item">
+          <p class="res-item__name">{% if s.url %}<a href="{{ s.url }}" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</p>
+          {%- if s.address %}<p>{{ s.address }}</p>{% endif %}
+          {%- if s.phone or s.email %}<p>{% if s.phone %}<a href="{{ s.phone | tel }}">{{ s.phone }}</a>{% endif %}{% if s.phone and s.email %}, {% endif %}{% if s.email %}<a href="mailto:{{ s.email }}">email</a>{% endif %}</p>{% endif %}
+          {%- if s.note %}<p class="res-item__note">{{ s.note }}</p>{% endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+
+  <section id="museums" class="res">
+    <h2>Museums and train rides</h2>
+    <p>Railroad museums and tourist railroads within reach of Northern Virginia. <a href="/freight-data/museum-map.html">Open them on a map</a>.</p>
+    {%- for g in museums.items | groupBy("state") %}
+    <div class="res__group">
+      <h3>{{ g.name }}</h3>
+      <ul class="reslist">
+        {%- for m in g.items %}
+        <li class="res-item">
+          <p class="res-item__name"><a href="{{ m.url }}" rel="noopener">{{ m.name }}</a></p>
+          {%- if m.note %}<p class="res-item__note">{{ m.note }}</p>{% endif %}
+          <p>{{ m.address }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endfor %}
+  </section>
+
+  {%- for g in links.groups %}
+  <section class="res"{% if loop.first %} id="clubs"{% endif %}{% if g.title.startsWith("Lumber") %} id="suppliers"{% endif %}>
+    <h2>{{ g.title }}</h2>
+    <ul class="reslist">
+      {%- for l in g.items %}
+      <li class="res-item">
+        <p class="res-item__name"><a href="{{ l.url }}" rel="noopener">{{ l.name }}</a></p>
+        {%- if l.note %}<p class="res-item__note">{{ l.note }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+
+  <section id="freight" class="res">
+    <h2>Freight data from the real railroads</h2>
+    <p>Interactive charts of freight railroad traffic, for modelers who like their trains to match the prototype. The charts are large and work best on a computer.</p>
+    <ul class="reslist">
+      {%- for f in freight.items %}
+      <li class="res-item">
+        <p class="res-item__name"><a href="{{ f.file }}">{{ f.title }}</a></p>
+        {%- if f.note %}<p class="res-item__note">{{ f.note }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>

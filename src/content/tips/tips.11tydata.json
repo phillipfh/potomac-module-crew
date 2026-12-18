@@ -1,0 +1,1 @@
+{ "layout": "tip.njk", "permalink": "/tips/{{ page.fileSlug }}/" }

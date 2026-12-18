@@ -1,0 +1,82 @@
+---
+layout: base.njk
+permalink: /
+bodyClass: home
+---
+{% from "stop.njk" import stop %}
+<section class="hero">
+  <img class="hero__img" src="{{ site.hero_image }}" alt="{{ site.hero_alt }}" loading="eager" fetchpriority="high" sizes="100vw">
+  <div class="hero__shade"></div>
+  <div class="wrap hero__in">
+    <h1>{{ site.headline }}</h1>
+    <p class="hero__intro">{{ site.intro }}</p>
+    <p class="hero__actions">
+      <a class="btn btn--signal" href="/shows/">See where we'll be</a>
+      <a class="btn btn--onphoto" href="/join/">Join the crew</a>
+    </p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <h2>Where to see us next</h2>
+      <a class="more" href="/shows/">Full schedule</a>
+    </div>
+    {%- set next = collections.shows | publicOnly | upcoming(build.today) | limit(3) %}
+    <ol class="line" data-autohide data-keep="3">
+      {%- for show in next %}{{ stop(show, { brief: true, ics: true }) }}{% endfor %}
+    </ol>
+    <p class="empty" data-empty{% if next.length %} hidden{% endif %}>{{ site.no_shows_note }}</p>
+    <p class="fineprint">Come say hello. Kids are welcome, and we're always glad to talk trains. Any admission charge is set by the venue, not by us.</p>
+  </div>
+</section>
+
+<section class="band band--paper">
+  <div class="wrap split">
+    <div class="split__text">
+      <h2>What a modular layout is</h2>
+      <p>A module is a section of railroad on its own legs, usually four feet long and two feet deep. Every member builds theirs to the same standard, so the tracks and wiring line up with any other member's module.</p>
+      <p>That means the layout is rarely the same twice. It depends on who can come and how much floor the venue gives us. Some of us run modern diesels, others the steam and early diesel years, and it all shares one mainline.</p>
+      <p><a class="more" href="/build-a-module/">How to build a module</a></p>
+    </div>
+    <figure class="split__fig sheet">
+      <img eleventy:ignore src="/media/standards/sheet-s02.png" alt="Dimensioned drawing of a standard PMC straight module: four feet long, two feet deep, with a sky board at the back and the rail forty inches above the floor" width="600" height="799" loading="lazy">
+      <figcaption>Sheet S02 from the PMC module standards.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <h2>From the layout</h2>
+      <a class="more" href="/photos/">All photos and videos</a>
+    </div>
+    <ul class="strip">
+      {%- for album in collections.albums | limit(4) %}
+      {%- set cover = album.data.photos[0] %}
+      <li><a href="{{ album.url }}">
+        <img src="{{ cover.image }}" alt="{{ cover.alt }}" sizes="(min-width: 60em) 25vw, 50vw">
+        <span>{{ album.data.title }}</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="band band--blue">
+  <div class="wrap split split--join">
+    <div class="split__text">
+      <h2>No dues and no forms</h2>
+      <p>Anyone interested in HO scale modular railroading is welcome. We meet at shows and keep in touch by email. Members help each other with benchwork, wiring, scenery and whatever else a module needs.</p>
+      <p class="hero__actions">
+        <a class="btn btn--signal" href="/join/">How to join</a>
+        <a class="btn btn--onblue" href="mailto:{{ site.email }}?subject=Question%20for%20Potomac%20Module%20Crew">Email the crew</a>
+      </p>
+    </div>
+    <figure class="split__fig">
+      <img src="/media/albums/PMC-group-shot-v1.jpg" alt="Crew members standing behind the layout under a Potomac Module Crew banner" sizes="(min-width: 60em) 50vw, 100vw">
+    </figure>
+  </div>
+</section>

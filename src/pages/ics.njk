@@ -1,0 +1,21 @@
+---
+pagination:
+  data: collections.shows
+  size: 1
+  alias: show
+permalink: "/shows/{{ show | stem }}.ics"
+eleventyExcludeFromCollections: true
+---
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Potomac Module Crew//Shows//EN
+BEGIN:VEVENT
+UID:{{ show | stem }}@potomac-module-crew.org
+DTSTAMP:{{ build.today | icsDate }}T000000Z
+DTSTART;VALUE=DATE:{{ show.data.start | icsDate }}
+DTEND;VALUE=DATE:{{ (show.data.end or show.data.start) | icsDate(1) }}
+SUMMARY:{{ ("Potomac Module Crew: " + show.data.title) | icsText | safe }}
+LOCATION:{{ ([show.data.venue, show.data.address] | join(", ")) | icsText | safe }}
+DESCRIPTION:{{ ("Hours: " + (show.data.hours or "to be confirmed") + "\n" + site.url + "/shows/") | icsText | safe }}
+END:VEVENT
+END:VCALENDAR

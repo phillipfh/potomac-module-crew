@@ -1,0 +1,41 @@
+---
+layout: base.njk
+permalink: /shows/
+title: Shows
+description: Where to see Potomac Module Crew's HO scale modular layout next, with hours, admission and directions.
+---
+{% from "stop.njk" import stop %}
+<div class="wrap page">
+  <header class="page__head">
+    <h1>Shows</h1>
+    <p class="lede">We set up at train shows, museums and fundraisers around DC, Maryland and Northern Virginia. Come watch the trains run and ask us anything.</p>
+    <nav class="tabs" aria-label="Schedules">
+      <a href="/shows/" aria-current="page">PMC shows</a>
+      <a href="/shows/regional/">Other shows in the region</a>
+    </nav>
+  </header>
+
+  <section>
+    <h2>Coming up</h2>
+    {%- set next = collections.shows | upcoming(build.today) %}
+    <ol class="line" data-autohide data-past-target="past-list">
+      {%- for show in next %}{{ stop(show, { ics: true, year: true }) }}{% endfor %}
+    </ol>
+    <p class="empty" data-empty{% if next.length %} hidden{% endif %}>{{ site.no_shows_note }}</p>
+    <p class="fineprint">{{ site.schedule_note }}</p>
+  </section>
+
+  <section class="past">
+    <h2>Earlier shows</h2>
+    <p>Many of these come around every year, so last year's dates are a fair guide to next year's.</p>
+    <ol class="line line--past" id="past-list">
+      {%- for show in collections.shows | past(build.today) %}{{ stop(show, { year: true }) }}{% endfor %}
+    </ol>
+  </section>
+
+  <aside class="callout">
+    <h2>Want us at your event?</h2>
+    <p>We support charity events, fundraisers and railroad festivals. Tell us the date, the place and roughly how much floor space you have.</p>
+    <p><a class="btn" href="mailto:{{ site.email }}?subject=Invitation%20for%20Potomac%20Module%20Crew">Invite the crew</a></p>
+  </aside>
+</div>

@@ -1,0 +1,36 @@
+---
+layout: base.njk
+permalink: /photos/
+title: Photos and videos
+description: Photo albums and videos of Potomac Module Crew layouts at shows.
+---
+<div class="wrap page">
+  <header class="page__head">
+    <h1>Photos and videos</h1>
+    <p class="lede">The layout is different at every show. Here's some of what it has looked like.</p>
+  </header>
+  <ul class="albums">
+    {%- for album in collections.albums %}
+    {%- set cover = album.data.photos[0] %}
+    <li><a href="{{ album.url }}">
+      <img src="{{ cover.image }}" alt="{{ cover.alt }}" sizes="(min-width: 60em) 33vw, (min-width: 36em) 50vw, 100vw">
+      <span class="albums__title">{{ album.data.title }}</span>
+      <span class="albums__count">{{ album.data.photos.length }} photos{% if album.data.taken %}, {{ album.data.taken | monthYear }}{% endif %}</span>
+    </a></li>
+    {%- endfor %}
+  </ul>
+
+  <section id="videos">
+    <h2>Videos</h2>
+    <p>Filmed by members and visitors. Each one opens on YouTube.</p>
+    <ul class="videos">
+      {%- for v in videos.items %}
+      <li><a href="{{ v.url }}" rel="noopener">
+        <span class="videos__thumb"><img eleventy:ignore src="https://i.ytimg.com/vi/{{ v.url | ytId }}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"></span>
+        <span class="videos__title">{{ v.title }}</span>
+        <span class="videos__meta">{% if v.length %}{{ v.length }}{% endif %}{% if v.by %}{% if v.length %}, {% endif %}by {{ v.by }}{% endif %}</span>
+      </a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+</div>
